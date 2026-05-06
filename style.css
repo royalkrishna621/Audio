@@ -1,0 +1,28 @@
+body {
+  font-family: Arial;
+  background: #0f172a;
+  color: white;
+  text-align: center;
+  margin: 0;
+}
+
+h1 {
+  background: #1e293b;
+  padding: 15px;
+}
+
+input {
+  padding: 10px;
+  width: 80%;
+  margin: 15px;
+  border-radius: 8px;
+  border: none;
+}
+
+.book {
+  background: #1e293b;
+  padding: 15px;
+  margin: 15px;
+  border-radius: 12px;
+}
+
