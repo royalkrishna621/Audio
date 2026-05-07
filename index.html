@@ -1,48 +1,93 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hindi Audiobooks</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
-
 <body>
 
-<h1>🎧 Hindi Audiobooks</h1>
+  <header class="hero">
+    <div class="overlay"></div>
 
-<input type="text" id="search" placeholder="Search audiobooks..." onkeyup="searchBooks()">
+    <nav>
+      <h1>🎧 Hindi Audiobooks</h1>
+    </nav>
 
-<div id="books">
+    <div class="hero-content">
+      <h2>Listen. Learn. Imagine.</h2>
+      <p>
+        Free Hindi audiobooks for dreamers, readers and curious minds.
+      </p>
 
-  <div class="book">
-    <h3>Mans Search for Meaning</h3>
-    <audio controls>
-      <source src="story1.mp3" type="audio/mpeg">
-    </audio>
-    <br>
-    <a href="story1.mp3" download>Download</a>
-  </div>
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search audiobooks..."
+      />
+    </div>
+  </header>
 
-  <div class="book">
-    <h3>Atomic habit</h3>
-    <audio controls>
-      <source src="story2.mp3" type="audio/mpeg">
-    </audio>
-    <br>
-    <a href="story2.mp3" download>Download</a>
-  </div>
 
-</div>
+  <section class="books-section">
+
+    <div class="book-card">
+      <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=1200&auto=format&fit=crop" alt="Book Cover">
+
+      <div class="book-info">
+        <h3>Man's Search for Meaning</h3>
+
+        <audio controls>
+          <source src="audio/mans-search.mp3" type="audio/mp3">
+        </audio>
+
+        <a href="audio/mans-search.mp3" download class="download-btn">
+          Download Audiobook
+        </a>
+      </div>
+    </div>
+
+
+    <div class="book-card">
+      <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=1200&auto=format&fit=crop" alt="Book Cover">
+
+      <div class="book-info">
+        <h3>Atomic Habits</h3>
+
+        <audio controls>
+          <source src="audio/atomic-habits.mp3" type="audio/mp3">
+        </audio>
+
+        <a href="audio/atomic-habits.mp3" download class="download-btn">
+          Download Audiobook
+        </a>
+      </div>
+    </div>
+
+  </section>
+
 
 <script>
-function searchBooks() {
-  let input = document.getElementById("search").value.toLowerCase();
-  let books = document.getElementsByClassName("book");
+const searchInput = document.getElementById('searchInput');
+const cards = document.querySelectorAll('.book-card');
 
-  for (let i = 0; i < books.length; i++) {
-    let title = books[i].getElementsByTagName("h3")[0].innerText.toLowerCase();
-    books[i].style.display = title.includes(input) ? "" : "none";
-  }
-}
+searchInput.addEventListener('keyup', () => {
+  const value = searchInput.value.toLowerCase();
+
+  cards.forEach(card => {
+    const title = card.innerText.toLowerCase();
+
+    if(title.includes(value)) {
+      card.style.display = 'flex';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+});
 </script>
 
 </body>
